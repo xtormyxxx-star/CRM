@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inbound Project Operations Management System</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style>
+        body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 font-sans">
+
+    <div class="flex min-h-screen">
+        
+        <aside class="w-64 bg-slate-950 p-6 border-r border-slate-800 flex flex-col justify-between hidden md:flex">
+            <div>
+                <div class="flex items-center gap-2 mb-8">
+                    <div class="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></div>
+                    <span class="text-xs font-bold tracking-wider text-slate-400 uppercase">CRM AGENT NODE v1.2</span>
+                </div>
+                <nav class="space-y-1">
+                    <a href="#" class="flex items-center space-x-3 bg-indigo-600 text-white px-4 py-2.5 rounded-lg font-medium text-sm">
+                        <span>📥 인바운드 문의함</span>
+                    </a>
+                    <a href="#" class="flex items-center space-x-3 text-slate-400 hover:bg-slate-900 hover:text-white px-4 py-2.5 rounded-lg font-medium text-sm transition">
+                        <span>📊 AI 분석 리포트</span>
+                    </a>
+                </nav>
+            </div>
+            <div class="border-t border-slate-800 pt-4 flex items-center gap-3">
+                <div class="w-8 h-8 rounded-full bg-slate-700 flex items-center justify-center text-xs font-bold">M</div>
+                <div>
+                    <p class="text-xs font-semibold text-slate-200">마스터 관리자</p>
+                    <p class="text-[10px] text-slate-500">operation@company.com</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="flex-1 bg-slate-900 p-6 md:p-10">
+            
+            <header class="mb-8 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 border-b border-slate-800 pb-6">
+                <div>
+                    <h1 class="text-2xl font-bold text-white tracking-tight">고객 제안 요청(RFP) 모니터링</h1>
+                    <p class="text-xs text-slate-400 mt-1">웹사이트를 통해 접수된 신규 비즈니스 문의 리스트입니다.</p>
+                </div>
+                <div class="flex items-center gap-3 self-end sm:self-auto">
+                    <span class="bg-emerald-500/10 text-emerald-400 text-[11px] font-medium px-2.5 py-1 rounded-sm border border-emerald-500/20 flex items-center gap-1.5">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> 라이브 동기화 중
+                    </span>
+                    <button onclick="location.reload()" class="bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs px-3 py-1.5 rounded-md border border-slate-700 transition">
+                        새로고침
+                    </button>
+                </div>
+            </header>
+
+            <div id="list-view" class="bg-slate-950 rounded-xl border border-slate-800 overflow-hidden shadow-xl">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-900/50 text-slate-400 text-xs font-semibold border-b border-slate-800 tracking-wider">
+                                <th class="p-4 w-24 text-center">ID</th>
+                                <th class="p-4">문의 제목</th>
+                                <th class="p-4 w-48">신청 기관/기업</th>
+                                <th class="p-4 w-32">담당자</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-800/60 text-sm text-slate-300">
+                            
+                            <tr class="hover:bg-slate-900/40 cursor-pointer transition" onclick="showDetail(1)">
+                                <td class="p-4 text-center text-slate-500 font-mono text-xs">RFQ-26A1</td>
+                                <td class="p-4 font-medium text-slate-100 hover:text-indigo-400 truncate max-w-md">[MICE] 2026 세계 바이오 서밋 하이브리드 컨퍼런스 총괄 대행 및 VIP 의전 요청의 건</td>
+                                <td class="p-4 text-slate-400">(주)글로벌바이오 헬스</td>
+                                <td class="p-4 text-slate-400">김민우 주임</td>
+                            </tr>
+
+                            <tr class="hover:bg-slate-900/40 cursor-pointer transition" onclick="showDetail(2)">
+                                <td class="p-4 text-center text-slate-500 font-mono text-xs">RFQ-26A2</td>
+                                <td class="p-4 font-medium text-slate-100 hover:text-indigo-400 truncate max-w-md">영상 제작이랑 웹페이지 개발 견적 시급합니다.</td>
+                                <td class="p-4 text-slate-400">테크이노베이트</td>
+                                <td class="p-4 text-slate-400">이현지</td>
+                            </tr>
+
+                            <tr class="hover:bg-slate-900/40 cursor-pointer transition" onclick="showDetail(3)">
+                                <td class="p-4 text-center text-slate-500 font-mono text-xs">RFQ-26A3</td>
+                                <td class="p-4 font-medium text-slate-100 hover:text-indigo-400 truncate max-w-md">세계지식재산포럼 아카이빙 뉴스룸(윕뉴스) 구축 및 스튜디오윕 활용 현장 라이브 송출 용역 사전 규격 제안</td>
+                                <td class="p-4 text-slate-400">세계지식재산포럼 조직위</td>
+                                <td class="p-4 text-slate-400">박준형 주무관</td>
+                            </tr>
+
+                            <tr class="hover:bg-slate-900/40 cursor-pointer transition" onclick="showDetail(4)">
+                                <td class="p-4 text-center text-slate-500 font-mono text-xs">RFQ-26A4</td>
+                                <td class="p-4 font-medium text-slate-100 hover:text-indigo-400 truncate max-w-md">박람회 참관객 관리용 축제예약플랫폼 '마페' 커스텀 API 연동 및 하드웨어 호환성 문의</td>
+                                <td class="p-4 text-slate-400">넥스트커머스</td>
+                                <td class="p-4 text-slate-400">최윤아 대표</td>
+                            </tr>
+
+                            <tr class="hover:bg-slate-900/40 cursor-pointer transition" onclick="showDetail(5)">
+                                <td class="p-4 text-center text-slate-500 font-mono text-xs">RFQ-26A5</td>
+                                <td class="p-4 font-medium text-slate-100 hover:text-indigo-400 truncate max-w-md">야간 문화 축제 미디어아트 연출 및 종합 디자인 비주얼 브랜딩 관련 문의드립니다.</td>
+                                <td class="p-4 text-slate-400">문화체육관광지역재단</td>
+                                <td class="p-4 text-slate-400">정성훈 과장</td>
+                            </tr>
+
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="detail-view" class="hidden bg-slate-950 rounded-xl border border-slate-800 p-6 shadow-xl">
+                <button onclick="showList()" class="mb-6 flex items-center text-xs text-slate-400 hover:text-white transition gap-1">
+                    ← 대시보드 목록으로 돌아가기
+                </button>
+                <div id="detail-container"></div>
+            </div>
+
+            <div id="make-data-pool" class="hidden" aria-hidden="true">
+                <div class="inquiry-card" data-id="1">
+                    <span class="inquiry-id">RFQ-26A1</span>
+                    <h2 class="inquiry-title">[MICE] 2026 세계 바이오 서밋 하이브리드 컨퍼런스 총괄 대행 및 VIP 의전 요청의 건</h2>
+                    <span class="company-name">(주)글로벌바이오 헬스</span>
+                    <span class="manager-name">김민우 주임</span>
+                    <span class="manager-email">mw.kim@globalbiohealth.io</span>
+                    <span class="manager-phone">02-555-1234</span>
+                    <div class="inquiry-content">안녕하세요! 이번에 새로 행사 파트를 담당하게 된 (주)글로벌바이오 헬스의 김민우 주임이라고 합니다. 다름이 아니라 저희가 올해 11월 초 쯤에 코엑스에서 큰 행사를 기획하고 있어서 메일 드립니다. 정식 행사는 '2026 세계 바이오 서밋(World Bio Summit)'이고요. 저희도 이런 국제 컨퍼런스 하이브리드 행사는 처음이라 선배들한테 추천받아서 연락드렸습니다. 대략 25개국에서 귀빈들이 오실 것 같고 온오프라인 합쳐서 한 500명 규모입니다. 무대 디자인도 멋있게 해야 하고, 음향이나 조명도 최고급으로 세팅해야 합니다. 아, 그리고 해외 연사분들이 줌이나 유튜브로 참여할 때 끊기면 절대 안 되거든요. 하이브리드 스트리밍 시스템 구축 경험이 많으신가요? 그리고 동시통역(영어/한국어) 부스랑 통역사 섭섭지 않게 섭외하는 것도 포함입니다. 공항 영접이랑 의전, 리무진 예약 같은 자잘한 것도 다 대행해 주시는지 궁금합니다. 제안서랑 포트폴리오 메일로 보내주시면 감사하겠습니다. 예산은 내부 검토 중인데 대략 맞춰주실 수 있으면 좋겠어요. 연락 기다리겠습니다!! 감사합니닷.</div>
+                </div>
+                <div class="inquiry-card" data-id="2">
+                    <span class="inquiry-id">RFQ-26A2</span>
+                    <h2 class="inquiry-title">영상 제작이랑 웹페이지 개발 견적 시급합니다.</h2>
+                    <span class="company-name">테크이노베이트</span>
+                    <span class="manager-name">이현지</span>
+                    <span class="manager-email">hj.lee@techinnovate.co.kr</span>
+                    <span class="manager-phone">010-9876-5432</span>
+                    <div class="inquiry-content">신제품 출시 때문에 급하게 연락드립니다. 다음 달 중순 런칭이라 한 3주 안에 다 나와야 합니다. 
+
+요청사항:
+1. 제품 3D 그래픽 홍보 영상 (1분~1분 30초 내외)
+2. 랜딩 페이지용 반응형 프로모션 웹페이지 디자인 및 퍼블리싱
+
+일정이 너무 타이트해서 바로 착수 가능한지부터 확인해 주세요. 견적서랑 포트폴리오 링크 이메일로 회신 바랍니다. 가능하면 오늘 중으로 피드백 부탁드립니다.</div>
+                </div>
+                <div class="inquiry-card" data-id="3">
+                    <span class="inquiry-id">RFQ-26A3</span>
+                    <h2 class="inquiry-title">세계지식재산포럼 아카이빙 뉴스룸(윕뉴스) 구축 및 스튜디오윕 활용 현장 라이브 송출 용역 사전 규격 제안</h2>
+                    <span class="company-name">세계지식재산포럼 조직위</span>
+                    <span class="manager-name">박준형 주무관</span>
+                    <span class="manager-email">jhpark@ipforum.or.kr</span>
+                    <span class="manager-phone">042-481-9988</span>
+                    <div class="inquiry-content">수신: 귀사 대표이사
+참조: 미디어/플랫폼 개발 사업부 책임자
+발신: 세계지식재산포럼 조직위원회 박준형 주무관
+
+귀사의 무궁한 발전을 기원합니다.
+본 조직위원회에서는 국가 계약법을 준수하는 공공 용역 사업으로서, 오는 9월 개최 예정인 '2026 세계지식재산포럼'의 미디어 파트너십 및 아카이빙 시스템 구축 사업을 기획하고 있습니다. 본 과업은 포럼 공식 미디어 허브인 '세계지식재산뉴스(윕뉴스)'의 고도화와, 행사 현장 내 인터뷰 스튜디오(스튜디오윕) 조성을 통한 실시간 스트리밍 및 영상 콘텐츠 아카이빙 일체를 포함합니다.
+
+조달청 나라장터 발주 전, 사전 시장조사 및 과업지시서(RFP) 보완을 위해 관련 분야 실적을 보유한 역량 있는 기업들의 제안을 수렴하고자 합니다. 귀사에서 수행한 공공기관 인프라 구축 실적 증명서 요약본 및 대략적인 산출 내역 가이드를 공식 서한으로 회신해 주시기 바랍니다. 본 자료는 향후 기술 점수 평가 항목 설계 시 기초 자료로 활용될 수 있음을 알려드립니다.</div>
+                </div>
+                <div class="inquiry-card" data-id="4">
+                    <span class="inquiry-id">RFQ-26A4</span>
+                    <h2 class="inquiry-title">박람회 참관객 관리용 축제예약플랫폼 '마페' 커스텀 API 연동 및 하드웨어 호환성 문의</h2>
+                    <span class="company-name">넥스트커머스</span>
+                    <span class="manager-name">최윤아 대표</span>
+                    <span class="manager-email">ceo@nextcommerce.kr</span>
+                    <span class="manager-phone">010-2345-6789</span>
+                    <div class="inquiry-content">안녕하세요, 넥스트커머스 최윤아입니다. 당사에서 기획 중인 지역 소상공인 우수제품 박람회 인프라 구축과 관련하여, 귀사의 축제예약플랫폼 '마페(MaFe)' 솔루션 연동 가능 여부를 기술적으로 문의하고자 합니다.
+
+현재 당사 백엔드 아키텍처와 귀사 플랫폼 간의 원활한 데이터 동기화를 위해 웹훅(Webhook) 지원 범위 및 REST API 명세서 확인이 필요합니다. 또한, 현장 입장 수속 시 사용할 Zebra 라벨 프린터 및 Honeywell 바코드 스캐너 하드웨어와 '마페' 모바일 웹 앱 인터페이스 간의 웹 소켓 커뮤니케이션 호환성 여부도 검증되어야 합니다. 
+
+부스 참가 기업들의 독립적인 정산 정산 모듈 커스텀이 발생하는 바, 개발 파트 개입에 따른 공수(Man-Month) 산정 방식과 API 라이선스 비용 구조에 대한 테크니컬 리포트를 요청드립니다. 기술 미팅 일정이 조율되기를 희망합니다.</div>
+                </div>
+                <div class="inquiry-card" data-id="5">
+                    <span class="inquiry-id">RFQ-26A5</span>
+                    <h2 class="inquiry-title">야간 문화 축제 미디어아트 연출 및 종합 디자인 비주얼 브랜딩 관련 문의드립니다.</h2>
+                    <span class="company-name">문화체육관광지역재단</span>
+                    <span class="manager-name">정성훈 과장</span>
+                    <span class="manager-email">sh.jung@ctf.or.kr</span>
+                    <span class="manager-phone">031-777-8899</span>
+                    <div class="inquiry-content">안녕하세요. 문화체육관광지역재단 축제운영팀 정성훈 과장입니다. 
+다름이 아니라 올해 가을에 역사적인 공간을 배경으로 아주 특별한 야간 문화 축제를 하나 준비하고 있는데요. 일반적인 축제 느낌이 아니라, 조선시대의 깊은 애잔함과 현대적인 미디어아트 기술이 만나 관람객들에게 가슴 벅찬 감동을 주는 그런 융복합 축제를 만들고 싶습니다.
+
+그래서 성벽에 쏘아 올릴 미디어 파사드 영상 연출이나 축제의 아이덴티티를 나타내는 BI, 온오프라인 포스터, 굿즈까지 하나의 통일된 무드로 녹여낼 수 있는 종합 디자인 역량을 가진 파트너사를 찾고 있습니다. 기술적인 화려함보다는 시적이고 따뜻한 비주얼 스토리텔링이 중요합니다. 
+
+아직 구체적인 과업지시서가 완성되진 않았지만, 혹시 저희와 비슷한 감성으로 미디어 기술과 전통 디자인을 매칭했던 기존 포트폴리오 북이 있다면 가볍게 공유받을 수 있을까 하여 글 남깁니다. 감사합니다.</div>
+                </div>
+            </div>
+
+            <footer class="mt-16 text-center text-xs text-slate-500 border-t border-slate-800 pt-6">
+                &copy; 2026 Core Operations Management Node System. Secure Cloud Sandbox Environment.
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        function showDetail(id) {
+            const targetData = document.querySelector(`#make-data-pool [data-id="${id}"]`);
+            
+            const title = targetData.querySelector('.inquiry-title').innerText;
+            const company = targetData.querySelector('.company-name').innerText;
+            const name = targetData.querySelector('.manager-name').innerText;
+            const email = targetData.querySelector('.manager-email').innerText;
+            const phone = targetData.querySelector('.manager-phone').innerText;
+            const content = targetData.querySelector('.inquiry-content').innerHTML;
+            const docId = targetData.querySelector('.inquiry-id').innerText;
+
+            const template = `
+                <div class="border-b border-slate-800 pb-4 mb-6">
+                    <span class="text-xs font-mono text-slate-500 block mb-1">REGIST_ID: ${docId}</span>
+                    <h2 class="text-xl font-bold text-white">${title}</h2>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 bg-slate-900 p-4 rounded-lg text-xs mb-6 border border-slate-800">
+                    <div><span class="text-slate-500 block mb-1">고객사/기관</span> <strong class="text-slate-200">${company}</strong></div>
+                    <div><span class="text-slate-500 block mb-1">담당자/직급</span> <strong class="text-slate-200">${name}</strong></div>
+                    <div><span class="text-slate-500 block mb-1">이메일</span> <strong class="text-slate-200">${email}</strong></div>
+                    <div><span class="text-slate-500 block mb-1">연락처</span> <strong class="text-slate-200">${phone}</strong></div>
+                </div>
+                <div class="text-slate-300 text-sm leading-relaxed whitespace-pre-line bg-slate-900/40 p-4 rounded-lg border border-slate-800/40">
+                    ${content}
+                </div>
+            `;
+
+            document.getElementById('detail-container').innerHTML = template;
+            document.getElementById('list-view').classList.add('hidden');
+            document.getElementById('detail-view').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function showList() {
+            document.getElementById('detail-view').classList.add('hidden');
+            document.getElementById('list-view').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
